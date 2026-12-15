@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imersão Dev Alura 2022</title>
+  <style>
+    :root {
+      --bg: #14161a;
+      --bar: #1d2026;
+      --btn: #2b2f38;
+      --txt: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #3d8bff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bar);
+      border-bottom: 1px solid #000;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 16px; margin: 0 8px 0 0; white-space: nowrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+    nav button {
+      border: 0;
+      background: var(--btn);
+      color: var(--txt);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    nav button:hover { background: #3a3f4b; }
+    nav button[aria-current="true"] { background: var(--accent); color: #fff; }
+    nav button:focus-visible, #abrir:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    #abrir {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    #abrir:hover { color: var(--txt); }
+    iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    @media (max-width: 600px) {
+      h1 { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Imersão Dev Alura 2022</h1>
+    <nav id="menu" aria-label="Projetos"></nav>
+    <a id="abrir" href="#" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+  </header>
+
+  <iframe id="tela" title="Projeto selecionado"></iframe>
+
+  <script>
+    // Para adicionar uma nova aula, basta incluir uma linha aqui.
+    const projetos = [
+      { id: "aula02", nome: "02 · Conversor de Moeda", pasta: "Aula02_ConversorDeMoeda", arquivo: "mainConversor.html" },
+      { id: "aula03", nome: "03 · O Mentalista",       pasta: "Aula03_OMentalista",       arquivo: "mainMentalista.html" },
+      { id: "aula04", nome: "04 · AluraFlix 1",        pasta: "Aula04_AluraFlix1",        arquivo: "mainAluraFlix.html" },
+      { id: "aula05", nome: "05 · AluraFlix 2",        pasta: "Aula05_AluraFlix2",        arquivo: "mainAluraFlix2.html" },
+      { id: "aula06", nome: "06 · Tabela de Classificação", pasta: "Aula06_ObjetosETabelaDeClassificacao", arquivo: "mainObjetos.html" },
+      { id: "aula07", nome: "07 · Super Trunfo",       pasta: "Aula07_SuperTrunfo",       arquivo: "mainSuperTrunfo.html" },
+    ];
+
+    const menu = document.getElementById("menu");
+    const tela = document.getElementById("tela");
+    const abrir = document.getElementById("abrir");
+
+    projetos.forEach(p => {
+      const b = document.createElement("button");
+      b.textContent = p.nome;
+      b.dataset.id = p.id;
+      b.addEventListener("click", () => { location.hash = p.id; });
+      menu.appendChild(b);
+    });
+
+    function mostrar() {
+      const id = location.hash.slice(1);
+      const p = projetos.find(x => x.id === id) || projetos[0];
+      const url = `${p.pasta}/${p.arquivo}`;
+      if (!tela.src.endsWith(url)) tela.src = url;
+      abrir.href = url;
+      document.title = `${p.nome} | Imersão Dev Alura 2022`;
+      menu.querySelectorAll("button").forEach(b =>
+        b.setAttribute("aria-current", b.dataset.id === p.id));
+    }
+
+    window.addEventListener("hashchange", mostrar);
+    mostrar();
+  </script>
+</body>
+</html>

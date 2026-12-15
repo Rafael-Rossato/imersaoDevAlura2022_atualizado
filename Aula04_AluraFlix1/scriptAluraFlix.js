@@ -4,7 +4,7 @@ function listarFilmes() {
     let divFilmes = document.querySelector(".filmes")
      var listaFilmes =
         ["https://musicart.xboxlive.com/7/e63b1100-0000-0000-0000-000000000002/504/image.jpg?w=1920&h=1080",
-        "imgs/ilhaDoMedo.jpg",
+        "https://m.media-amazon.com/images/M/MV5BNDE4NDk1ODItMWVkNi00YTA0LWIzNDEtYzdjYjA2MGE3MzllXkEyXkFqcGc@._V1_.jpg",
         "https://m.media-amazon.com/images/I/A1JVqNMI7UL._AC_SL1500_.jpg"]
 
     let gerarListaDeFilmes = ""
